@@ -114,4 +114,11 @@ public class EEG_GUI {
 		}
 		container.show(sRate);
 	}
+	
+
+	
+	
+	
+	
+
 }

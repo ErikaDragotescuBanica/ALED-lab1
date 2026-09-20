@@ -258,4 +258,7 @@ public class EEGModel {
 			
 		}
 	}
+	
+	//Completar código de la práctica mañana porque hoy he estado estudiando en papel
+	
 }
