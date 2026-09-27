@@ -20,13 +20,13 @@ public class FilterExtractPeriod implements Filter {
 	 * @param max End of the period to be extracted.
 	 */
 	public FilterExtractPeriod(int min, int max) {
-		// TODO
+		// Tengo que pasar esto a limpio de una vez
 		
 	}
 
 	@Override
 	public EEGModel applyFilter(EEGModel eeg) {
-		// TODO
+		// Tengo que pasar esto a limpio de una vez
 		
 		return null;
 	}
