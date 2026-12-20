@@ -93,9 +93,10 @@ public class EEGModel {
 	 * @return The new EEGModel.
 	 */
 	public EEGModel filter(Filter filter) {
-		// TODO
-		
-		return null;
+
+	    // Aplicamos el filtro recibido sobre este modelo EEG
+	    return filter.applyFilter(this);
+
 	}
 
 	/**
@@ -134,8 +135,31 @@ public class EEGModel {
 	 * @throws IOException Thrown if the file can't be written.
 	 */
 	public void saveFile(String fileName) throws IOException {
-		// TODO
-		
+
+	    // Abrimos un flujo de salida para guardar las medidas en un archivo
+	    try (PrintStream out = new PrintStream(
+	            new FileOutputStream(fileName))) {
+
+	        // Recorremos todas las medidas del EEG
+	        for (int i = 0; i < measurements.size(); i++) {
+
+	            Measurement medida = measurements.get(i);
+
+	            // Primera columna: índice de la medida módulo 256
+	            out.print(i % 256);
+
+	            // Escribimos los valores de todos los canales
+	            for (int canal = 0; canal < medida.numChannels(); canal++) {
+
+	                out.print(", " + medida.getChannel(canal));
+
+	            }
+
+	            // Pasamos a la siguiente línea del archivo
+	            out.println();
+	        }
+
+	    } 
 	}
 
 	/**
