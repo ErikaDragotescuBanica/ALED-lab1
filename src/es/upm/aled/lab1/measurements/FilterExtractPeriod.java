@@ -19,14 +19,45 @@ public class FilterExtractPeriod implements Filter {
 	 * @param min Start of the period to be extracted.
 	 * @param max End of the period to be extracted.
 	 */
-	public FilterExtractPeriod(int min, int max) {
-		// Tengo que pasar esto a limpio de una vez
+	
+	    // Constructor del filtro.
+	    public FilterExtractPeriod(int min, int max) {
+	        this.min = min;
+	        this.max = max;
 		
 	}
 
 	@Override
 	public EEGModel applyFilter(EEGModel eeg) {
-		// Tengo que pasar esto a limpio de una vez
+		// Recuperamos las medidas del EEG original.
+        Measurement[] originales = eeg.getMeasurements();
+
+        // Comprobamos que el intervalo solicitado sea válido.
+        if (min < 0 || max < min || max >= originales.length) {
+
+            throw new IllegalArgumentException(
+                "Intervalo de medidas no válido"
+            );
+
+        }
+
+        // Creamos un array para las medidas seleccionadas.
+        // Sumamos 1 porque incluimos tanto min como max.
+        Measurement[] resultado = new Measurement[max - min + 1];
+
+        // Recorremos las medidas del intervalo.
+        for (int i = min; i <= max; i++) {
+
+            // Guardamos cada medida en el nuevo array.
+            resultado[i - min] = originales[i];
+
+        }
+
+        // Devolvemos el EEG con las medidas seleccionadas.
+        return new EEGModel(resultado);
+
+    }
+}
 		
 		return null;
 	}
