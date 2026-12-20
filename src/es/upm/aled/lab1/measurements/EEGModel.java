@@ -274,19 +274,71 @@ public class EEGModel {
 	}
 
 	public static void main(String[] args) {
-		if (args.length > 0) {
-			EEGModel eeg = new EEGModel(args[0]);
-			eeg.plotData();
-			// TODO
-			
-		} else {
-			EEGModel eeg = new EEGModel();
-			eeg.createSyntheticData(1000);
-			// TODO
-			
-		}
+
+	    if (args.length > 0) {
+
+	     
+	        EEGModel eeg = new EEGModel(args[0]);
+
+	        Measurement[] datos = eeg.getMeasurements();
+
+	        if (datos.length == 0) {
+	            System.out.println("El EEG no contiene medidas");
+	            return;
+	        }
+
+	       
+	        int numCanales = datos[0].numChannels();
+
+	        if (numCanales < 3) {
+	            System.out.println("Se necesitan al menos tres canales");
+	            return;
+	        }
+
+	        int[] ultimosTres = {
+	            numCanales - 3,
+	            numCanales - 2,
+	            numCanales - 1
+	        };
+
+	        EEGModel filtrado =
+	            eeg.filter(new FilterExtractChannels(ultimosTres));
+
+	  
+	        filtrado = filtrado.filter(
+	            new FilterExtractPeriod(2750, 5750)
+	        );
+
+	        filtrado.plotData();
+
+	        try {
+
+	            filtrado.saveFile("FilteredData.txt");
+
+	        } catch (IOException e) {
+
+	            System.out.println("No se pudo guardar el EEG filtrado");
+	            e.printStackTrace();
+
+	        }
+
+	    } else {
+
+
+	        EEGModel eeg = new EEGModel();
+
+	        eeg.createSyntheticData(1000);
+
+
+	        try {
+
+	            eeg.saveFile("Synthetic.txt");
+
+	        } catch (IOException e) {
+
+	            System.out.println("No se pudo guardar el EEG sintético");
+	            e.printStackTrace();
+
+	        }
+	    }
 	}
-	
-	//Completar código de la práctica mañana porque hoy he estado estudiando en papel
-	
-}
