@@ -56,7 +56,11 @@ public class EEGModel {
 	 * @param measurements The Measurements that make up the EEGModel.
 	 */
 	public EEGModel(Measurement[] measurements) {
-		// TODO
+
+		    // Convertimos el array de medidas en una lista 
+		    this.measurements = new ArrayList<>(Arrays.asList(measurements));
+
+		}
 		
 	}
 
